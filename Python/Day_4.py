@@ -58,3 +58,105 @@ for i in range(1,101):
 for i in range(3):
     for j in range(2):
         print(i,j)
+
+
+
+# Strings
+
+
+# Exercise - 1
+
+word = input("Enter a word: ")
+length =  len(word)
+first_ch = word[0]
+last_ch = word[-1]
+print(f"Word: {word}")
+print(f"Length: {length}")
+print(f"First: {first_ch}")
+print(f"Last: {last_ch}")
+
+# Exercise - 2
+
+string = input("Enter a string: ")
+print(string[::-1])
+
+# Exercise - 3
+
+# Method - 1
+
+word = input("Enter a word: ")
+vowels = "a,e,i,o,u,A,E,I,O,U"
+count =  0
+for ch in word:
+    if ch in vowels:
+        count += 1
+print(count)
+
+# Method - 2
+
+word = input("Enter a word: ")
+vowels = "aeiouAEIOU"
+count =  0
+for i in range(len(word)):
+    if word[i] in vowels:
+        count += 1
+print(count)
+
+# Exercise - 4 
+
+word = input("Enter a word: ")
+character = input("Enter a character: ")
+for ch in word:
+    if ch == character:
+        print("Character Found")
+        break
+else:
+    print("Character Not Found")
+
+
+# Exercise - 5
+
+# Method - 1
+
+word = input("Enter a word: ").lower()
+if word == word[::-1]:
+    print("Palindrome")
+else:
+    print("Not a Palindrome")
+
+
+# Method - 2
+
+word = input("Enter a word: ").lower()
+rev_word = ""
+for ch in word:
+    rev_word = ch + rev_word
+if word == rev_word:
+    print("Palindrome")
+else:
+    print("Not a palindrome")
+
+
+# Exercise - 6
+
+string = "PythonProgramming"
+count_1 = 0
+count_2 = 0
+for ch in string:
+    if ch.isupper():
+        count_1 += 1
+    elif ch.islower():
+        count_2 += 1
+print(count_1)
+print(count_2)
+
+# Exercise - 7 
+
+word = input("Enter a word: ")
+new_word = ""
+for ch in word: 
+    if ch.isspace():
+        continue
+    new_word += ch
+print(new_word)
+
