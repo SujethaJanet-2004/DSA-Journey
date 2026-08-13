@@ -78,32 +78,32 @@ print(frequency)
 
 # Exercise - 8
 
-A
+# A
 
-Store exam marks where order matters.
+# Store exam marks where order matters.
 
-If order matters we should use lists built in collection method
+# If order matters we should use lists built in collection method
 
-B
+# B
 
-Store unique programming languages.
+# Store unique programming languages.
 
-If uniquity matters use set it removes the duplicates
+# If uniquity matters use set it removes the duplicates
 
-C
+# C
 
-Store employee ID → employee name.
+# Store employee ID → employee name.
 
-For this key and value method to store data we use dictionary 
+# For this key and value method to store data we use dictionary 
 
-D
+# D
 
-Store a fixed (x, y) coordinate.
+# Store a fixed (x, y) coordinate.
 
-For a fixed number we use tuple as it is immutable
+# For a fixed number we use tuple as it is immutable
 
-E
+# E
 
-Check whether you've already seen a number.
+# Check whether you've already seen a number.
 
-To check this we use memership operators such as in 
+# To check this we use memership operators such as in 
