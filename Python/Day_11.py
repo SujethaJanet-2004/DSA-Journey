@@ -1,3 +1,5 @@
+# Part - 1
+
 # Exercise 1
 
 # Write a program that:
@@ -167,7 +169,11 @@ try:
     check = int(input("Enter a digit to search for : "))
     count = 0
     if n == 0:
-        count = 1
+        if check == 0:
+            count += 1
+        else:
+            count = 0
+            
     while n > 0:
         digit = n % 10
         if digit == check:
@@ -200,8 +206,8 @@ try:
     digit = n % 10
     while n >= 10:
         n = n// 10
-    print(digit)
     print(n)
+    print(digit)
               
 except ValueError:
     print("Enter a valid input.")
@@ -267,3 +273,519 @@ try:
 except ValueError:
     print("Enter a valid input.")
 
+# Part - 2
+
+# Exercise 1 — Divisibility
+
+# Take two integers from the user.
+
+# Determine whether the first number is divisible by the second.
+
+# Example:
+
+# Enter number: 20
+# Enter divisor: 5
+
+# 20 is divisible by 5
+
+# Test:
+
+# 20, 5 → divisible
+# 20, 3 → not divisible
+# 100, 10 → divisible
+# 17, 4 → not divisible
+# Edge case
+
+# What happens if the second number is 0?
+
+# Don't let the program crash.
+
+try : 
+    n = int(input("Enter number : "))
+    divisor = int(input("Enter divisor : "))
+    
+    if n % divisor == 0:
+        print(f"{n} is divisible by {divisor}")
+    else:
+        print(f"{n} is not divisible by {divisor}")
+   
+except ZeroDivisionError:
+    print("Cannot be divisible by zero")
+except ValueError:
+    print("Enter a valid input.")
+
+# Exercise 2
+
+# Print all factors of a number.
+
+# Example:
+
+# Input: 12
+
+# Output:
+# 1
+# 2
+# 3
+# 4
+# 6
+# 12
+
+# Test:
+
+# 18 → 1, 2, 3, 6, 9, 18
+# 7 → 1, 7
+# 10 → 1, 2, 5, 10
+
+n = int(input("Enter a number : "))
+for i in range(1,n + 1):
+    if n % i == 0:
+        print(i)
+
+# Exercise 3
+
+# Count the number of factors.
+
+# Examples:
+
+# 12 → 6
+# 7 → 2
+# 10 → 4
+# 1 → 1
+
+n = int(input("Enter a number : "))
+count = 0
+for i in range(1,n + 1):
+    if n % i == 0 :
+        count += 1
+print(count)
+
+# Exercise 4
+
+# Find the sum of all factors.
+
+# Examples:
+
+# 12 → 28
+# 10 → 18
+# 6 → 12
+
+n = int(input("Enter a number : "))
+add = 0
+for i in range(1,n + 1):
+    if n % i == 0:
+        add += i
+print(add)
+
+# Exercise 5 — Prime Check
+
+# Write a program that determines whether a number is prime.
+
+# Test:
+
+# 2 → Prime
+# 3 → Prime
+# 7 → Prime
+# 11 → Prime
+# 1 → Not Prime
+# 4 → Not Prime
+# 9 → Not Prime
+# 15 → Not Prime
+
+n = int(input("Enter a number : "))
+if n <= 1:
+    print("Not Prime")
+else:
+    for i in range(2,n):
+        if n % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime")
+
+# Exercise 6
+
+# Ask for:
+
+# start
+# end
+
+# Then count how many prime numbers exist in that range.
+
+# Examples:
+
+# 1–10 → 4
+# 1–20 → 8
+# 10–20 → 4
+
+start = int(input("Enter a start range : "))
+end = int(input("Enter a end range : "))
+count = 0
+if start <= 1:
+    start = 2
+for n in range(start,end + 1):
+    for i in range(2,n):
+        if n % i == 0:
+            break
+    else:
+        count += 1
+print(count)
+
+# Exercise 7 — Print Prime Factors
+
+# Given a number, print its prime factors.
+
+# Examples:
+
+# 12 → 2, 3
+# 18 → 2, 3
+# 60 → 2, 3, 5
+# 100 → 2, 5
+
+n = int(input("Enter a number : "))
+factors = []
+divisor = 2
+while n > 1:
+    if n % divisor == 0 :
+        if divisor not in factors:
+            factors.append(divisor)
+        n //= divisor
+    else:
+        divisor += 1
+print(factors)
+
+# Exercise 8 — Prime Factorization
+
+# Print the complete prime factorization.
+
+# Examples:
+
+# 12 → 2 × 2 × 3
+# 18 → 2 × 3 × 3
+# 60 → 2 × 2 × 3 × 5
+# 100 → 2 × 2 × 5 × 5
+
+n = int(input("Enter a number : "))
+factors = []
+divisor = 2
+while n > 1:
+    if n % divisor == 0:
+        factors.append(divisor)
+        n //= divisor 
+    else:
+        divisor += 1
+print(factors)
+
+# Exercise 9 — Efficient Factor Finding
+
+# Rewrite your factor-printing program so that it checks only up to:
+
+# √n
+
+# You'll need:
+
+# import math
+# math.sqrt(n)
+
+import math
+n = int(input("Enter a number : "))
+factors = []
+num = int(math.sqrt(n))
+for i in range(1,num + 1):
+    if n % i == 0:
+        pair = n // i
+        factors.append((i,pair))
+print(factors)
+
+# Exercise 10 — Optimize is_prime()
+
+# Take the basic is_prime() function you wrote earlier.
+
+# Change it so that it only checks possible divisors up to:
+
+# √n
+
+# Then test:
+
+# 2 → Prime
+# 7 → Prime
+# 37 → Prime
+# 49 → Not Prime
+# 97 → Prime
+# 100 → Not Prime
+
+import math
+def is_prime(n):
+    if n <= 1:
+        print("Not Prime")
+        return
+    num = int(math.sqrt(n))
+    for i in range(2,num + 1):
+        if n % i == 0:
+            print("Not Prime")
+            return
+ 
+    print("Prime")
+
+n = int(input("Enter a number : "))  
+is_prime(n)
+
+# Part - 3
+
+# Exercise 1 — Find GCD Using Factors
+
+# Write a program that takes two numbers and finds their GCD.
+
+# Example:
+
+# Input:
+# 12
+# 18
+
+# Output:
+# GCD = 6
+
+# Test:
+
+# 20, 30 → 10
+# 15, 25 → 5
+# 7, 13 → 1  
+
+num_1 = int(input("Enter number 1 : "))
+num_2 = int(input("Enter number 2 : "))
+
+factors_1 = []
+factors_2 = []
+
+for i in range(1,num_1 + 1):
+    if num_1 % i == 0:
+        factors_1.append(i)
+
+for i in range(1,num_2 + 1):
+    if num_2 % i == 0:
+        factors_2.append(i)
+        
+gcd = 1 
+        
+for num in factors_1:
+    if num in factors_2:
+        if num > gcd:
+            gcd = num
+            
+print(gcd)
+
+# Exercise 2 — Euclidean Algorithm
+
+# Implement GCD using the Euclidean algorithm.
+
+# Test:
+
+# 48, 18 → 6
+# 54, 24 → 6
+# 20, 8 → 4
+# 17, 5 → 1
+
+num_1 = int(input("Enter number 1 : "))
+num_2 = int(input("Enter number 2 : "))
+
+a = num_1
+b = num_2
+
+while b != 0:
+    remainder = a % b
+    a = b
+    b = remainder
+    
+print(a)
+
+# Exercise 3
+
+# Find the GCD of three numbers.
+
+# Test:
+
+# 12, 18, 30 → 6
+# 24, 36, 60 → 12
+# 7, 14, 21 → 7
+
+num_1 = int(input("Enter number 1 : "))
+num_2 = int(input("Enter number 2 : "))
+num_3 = int(input("Enter number 3 : "))
+
+a = num_1
+b = num_2
+
+while b != 0:
+    remainder = a % b
+    a = b
+    b = remainder
+    
+gcd_a_b = a 
+
+a = gcd_a_b
+b = num_3
+
+while b != 0:
+    remainder = a % b 
+    a = b 
+    b = remainder 
+    
+final_gcd = a 
+
+print(final_gcd)
+
+# Exercise 4 — Find LCM
+
+# Write a program that finds the LCM of two numbers.
+
+# Example:
+
+# 4, 6 → 12
+
+# Test:
+
+# 5, 10 → 10
+# 3, 7 → 21
+# 8, 12 → 24 
+
+num_1 = int(input("Enter number 1 : "))
+num_2 = int(input("Enter number 2 : "))
+
+if num_1 > num_2 :
+    current = num_1
+else:
+    current = num_2
+    
+while True:
+    if current % num_1 == 0 and current % num_2 == 0:
+        lcm = current
+        break
+    else:
+        current += 1
+
+print(lcm)
+
+
+# Exercise 5 — LCM Using GCD
+
+# Use:
+
+# LCM = (a × b) / GCD
+
+# Test:
+
+# 12, 18 → 36
+# 4, 6 → 12
+# 15, 20 → 60
+
+num_1 = int(input("Enter number 1 : "))
+num_2 = int(input("Enter number 2 : "))
+
+a = num_1
+b = num_2
+
+while b != 0:
+    remainder = a % b
+    a = b
+    b = remainder
+    
+gcd = a
+
+lcm = (num_1 * num_2) // gcd
+
+print(lcm)
+
+# Exercise 6
+
+# Write a function that accepts multiple numbers and finds their GCD.
+
+# For example:
+
+# numbers = [24, 36, 60, 72]
+
+# Test:
+
+# [24, 36, 60, 72] → 12
+# [15, 25, 35] → 5
+# [7, 14, 21] → 7
+
+def gcd(numbers):
+    
+    if not numbers:
+        return 0
+        
+    gcd = numbers[0]
+    
+    for num in numbers[1:]:
+        a = gcd
+        b = num
+        
+        while b != 0:
+            remainder = a % b
+            a = b
+            b = remainder
+            
+        gcd = a 
+        
+    return gcd
+    
+numbers = list(map(int,input("Enter numbers eparated bu comma : ").split(",")))
+print(gcd(numbers))    
+
+# Final Challenge
+
+# Build one small program that takes two positive integers and calculates:
+
+# Number 1: 48
+# Number 2: 18
+
+# GCD: 6
+# LCM: 144
+
+# Your program must:
+
+# Find GCD using Euclidean Algorithm
+# Find LCM using the GCD result
+# Handle invalid input
+# Don't use math.gcd() or math.lcm() 
+
+try : 
+    num_1 = int(input("Enter number 1 : "))
+    num_2 = int(input("Enter number 2 : "))
+    
+    a = num_1
+    b = num_2
+    
+    while b != 0:
+        remainder = a % b 
+        a = b 
+        b = remainder
+        
+    gcd = a
+        
+    print(f"GCD of numbers are : {gcd}")
+    
+    lcm = (num_1 * num_2) // gcd
+    
+    print(f"LCM of numbers are : {lcm}")
+    
+except ValueError:
+    print("Please enter a valid input.")
+
+# Part - 4
+
+# Exercise 1 — Factorial
+
+# Take n from the user and calculate n!.
+
+# Test:
+
+# 5 → 120
+# 4 → 24
+# 1 → 1
+# 0 → 1
+
+n = int(input("Enter a number o find factorial : "))
+fact = 1
+for i in range(2,n + 1):
+    fact *= i
+print(fact)
