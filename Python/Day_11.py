@@ -789,3 +789,439 @@ fact = 1
 for i in range(2,n + 1):
     fact *= i
 print(fact)
+
+# Exercise 2
+
+# Write a recursive function:
+
+# factorial(n)
+
+# Test:
+
+# 5 → 120
+# 0 → 1 
+
+def factorial(n):
+    if n < 0 :
+        return None
+        
+    if n == 0 or n ==1:
+        return 1
+    
+    return n * factorial(n-1)
+    
+n=int(input("Enter a number : "))
+result = factorial(n)
+print(result)
+
+# Exercise 3
+
+# Write a program to calculate:
+
+# 1 + 2 + 3 + ... + n
+
+# Test:
+
+# 5 → 15
+# 10 → 55
+# 100 → 5050
+
+n = int(input("Enter a number : "))
+add = 0
+for i in range(n+1):
+    add += i
+print(add)
+
+# Exercise 4
+
+# Implement the same problem using the formula.
+
+def natural_numbers(n):
+    if n <= 0:
+        return 0
+        
+    return n * (n+1) // 2
+    
+
+n = int(input("Enter a number : "))
+
+result = natural_numbers(n)
+print(result)
+
+# Exercise 5
+
+# Calculate the sum of squares using a loop.
+
+# Test:
+
+# 3 → 14
+# 5 → 55
+
+# Then implement it using the formula.
+
+n = int(input("Enter a number : "))
+
+add = 0
+
+for i in range(n+1):
+    square = i * i
+    add += square
+print(add)
+
+
+def square(n) :
+    if n <= 0:
+         return 0
+         
+    return n * (n+1) * (2 * n + 1) //6
+
+n = int(input("Enter a number : "))
+result = square(n)
+print(result)
+
+
+# Exercise 6
+
+# Calculate the sum of cubes:
+
+# Using a loop
+# Using the formula
+
+# Test:
+
+# 3 → 36
+# 4 → 100
+
+n = int(input("Enter a number : "))
+add = 0
+for i in range(n + 1):
+    cube = i * i * i
+    add += cube
+print(add)
+
+
+def cube(n):
+    if n <= 0:
+        return 0
+    
+    return (n * (n+ 1) // 2) **2
+
+n = int(input("Enter a number : "))
+result = cube(n)
+print(result)
+
+# Exercise 7
+
+# Print the first n Fibonacci numbers.
+
+# Example:
+
+# Input: 7
+
+# Output:
+# 0 1 1 2 3 5 8
+
+# Use a loop and two variables.
+
+n = int(input("Enter range : "))
+if n <= 0 :
+    print("Enter positive integers")
+elif n == 1:
+    print("0") 
+else: 
+    a = 0
+    b = 1
+    print(a,end=" ")
+    print(b,end=" ")
+    for i in range(n-2):
+        add = a + b 
+        print(add,end=" ")
+        a = b 
+        b = add 
+
+# Exercise 8
+
+# Find the nth Fibonacci number using a loop.
+
+# Use this indexing:
+
+# F(0) = 0
+# F(1) = 1
+
+# Test:
+
+# 0 → 0
+# 1 → 1
+# 2 → 1
+# 5 → 5
+# 10 → 55 
+
+n = int(input("Enter a number : "))
+if n <= 0:
+    result = 0
+elif n == 1:
+    result = 1
+else:
+    a = 0
+    b = 1
+    for i in range(2,n+1):
+        add = a + b 
+        a = b 
+        b = add 
+    result = b 
+print(result)
+
+# Exercise 9
+
+# Write a recursive Fibonacci function.
+
+# Test:
+
+# fib(5) → 5
+# fib(7) → 13 
+
+def fib(n):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fib(n-1) + fib(n-2)
+        
+n = int(input("Enter a number : "))
+result = fib(n)
+print(result)
+
+# Exercise 10
+
+# Calculate:
+
+# base^power
+
+# using a loop. Test:
+
+# 2⁵ → 32
+# 3⁴ → 81
+# 5³ → 125
+
+# Also think about:
+
+# 5⁰
+
+# It should be:
+
+# 1 
+
+base = int(input("Enter a base number : "))
+power = int(input("Enter a power number : "))
+result = 1
+for _ in range(power):
+    result *= base 
+print(result) 
+
+# Exponentiation by squaring 
+
+def calc_power(base,power):
+    
+    if power == 0:
+        return 1
+
+    half_calc = calc_power(base, power//2)
+        
+    if power % 2 == 0:
+        return half_calc * half_calc
+    else:
+        return base * half_calc * half_calc
+        
+base = int(input("Enter a base number : "))
+power = int(input("Enter a power number : "))
+result = calc_power(base,power)
+print(result)
+
+# Exercise 11
+
+# Given:
+
+# first term = 2
+# difference = 3
+# n = 5
+
+# Find the 5th term.
+
+# Then write a program that calculates the nth term of an AP.
+
+# Test:
+
+# a = 2, d = 3, n = 5 → 14
+# a = 10, d = -2, n = 5 → 2 
+
+def ap(a,d,n):
+    return a + (n-1) * d 
+    
+a = int(input("Enter 1st term : "))
+d = int(input("Enter difference : "))
+n = int(input("Enter position : "))
+
+result = ap(a,d,n)
+print(result)
+
+# To print all the sequence till n 
+
+def ap(a,d,n):
+    sequence = []
+    for i in range(n+1):
+        term = a + i * d
+        sequence.append(term)
+    last = sequence[-1]
+    return last, sequence
+a = int(input("Enter 1st term : "))
+d = int(input("Enter difference : "))
+n = int(input("Enter position : "))
+
+result = ap(a,d,n)
+print(result)
+
+
+# Exercise 12
+
+# Calculate the sum of the first n terms of an AP.
+
+# Test:
+
+# a=2, d=3, n=5 → 40
+# a=5, d=2, n=4 → 32 
+
+def sum_ap(a,d,n):
+    return (n/2) *(2*a + ((n-1)*d))
+    
+a = int(input("Enter 1st term : "))
+d = int(input("Enter difference : "))
+n = int(input("Enter position : "))
+
+result = sum_ap(a,d,n)
+print(int(result))
+
+# To print all the sequence till n 
+
+def sum_ap(a,d,n):
+    sequence = []
+    # To find the no of n terms
+    for i in range(n+1):
+        term = a + i * d
+        sequence.append(term)
+    
+    total_sum = (n/2) *(2*n + ((n-1)*d))
+    return int(total_sum),sequence
+    
+a = int(input("Enter 1st term : "))
+d = int(input("Enter difference : "))
+n = int(input("Enter position : "))
+
+result = sum_ap(a,d,n)
+print(result)
+
+# Exercise 13
+
+# Find the nth term of a GP.
+
+# Test:
+
+# a=2, r=2, n=5 → 32
+# a=3, r=3, n=4 → 81 
+
+def gp(a,r,n):
+    return a*(r**(n-1))
+    
+a = int(input("Enter 1st term : "))
+r = int(input("Enter a common ratio : "))
+n = int(input("Enter position : "))
+result = gp(a,r,n)
+print(result)
+
+# To print all the sequence till n 
+
+def gp(a,r,n):
+    sequence = []
+    for i in range(n):
+        term = a*(r**i)
+        sequence.append(term)
+    last = sequence[-1]
+    return last,sequence
+    
+a = int(input("Enter 1st term : "))
+r = int(input("Enter a common ratio : "))
+n = int(input("Enter position : "))
+result = gp(a,r,n)
+print(result)
+
+# Exercise 14
+
+# Calculate the sum of the first n terms of a GP.
+
+# Test:
+
+# a=2, r=2, n=4 → 30
+# a=3, r=3, n=3 → 39 
+
+def sum_gp(a,r,n):
+    if r == 1:
+        return n * a
+    return int(a*((r**n)-1)/(r-1))
+a = int(input("Enter 1st term : "))
+r = int(input("Enter a common ratio : "))
+n = int(input("Enter position : "))
+result = sum_gp(a,r,n)
+print(result)
+
+# To print all the sequence till n 
+
+def sum_gp(a,r,n):
+    if r == 1:
+        return n * a
+    sequence = []
+    for i in range(n):
+        term = a*(r**i)
+        sequence.append(term)
+    total_sum = a*((r**n)-1)/(r-1)
+    return int(total_sum),sequence
+a = int(input("Enter 1st term : "))
+r = int(input("Enter a common ratio : "))
+n = int(input("Enter position : "))
+result = sum_gp(a,r,n)
+print(result)
+
+#  Part - 5
+
+# Exercise 1
+
+# Write a program that takes a number and prints whether it is divisible by:
+
+# 2
+# 3
+# 5
+# 10
+
+# Example:
+
+# Input: 30
+
+# Divisible by 2
+# Divisible by 3
+# Divisible by 5
+# Divisible by 10
+
+n = int(input("Enter a number : "))
+if n <= 0:
+    print("Enter a postive integer")
+else: 
+    if n % 2 == 0:
+        print("Divisible by 2")
+    if n % 3 == 0:
+        print("Divisible by 3")
+    if n % 5 == 0:
+        print("Divisible by 5")
+    if n % 10 == 0:
+        print("Divisible by 10")
+    else:
+        print("Not divisible any of the numbers above.")
+
