@@ -76,34 +76,3 @@ for number in numbers:
         frequency[number] = 1
 print(frequency)
 
-# Exercise - 8
-
-# A
-
-# Store exam marks where order matters.
-
-# If order matters we should use lists built in collection method
-
-# B
-
-# Store unique programming languages.
-
-# If uniquity matters use set it removes the duplicates
-
-# C
-
-# Store employee ID → employee name.
-
-# For this key and value method to store data we use dictionary 
-
-# D
-
-# Store a fixed (x, y) coordinate.
-
-# For a fixed number we use tuple as it is immutable
-
-# E
-
-# Check whether you've already seen a number.
-
-# To check this we use memership operators such as in 
