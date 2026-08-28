@@ -1222,6 +1222,203 @@ else:
         print("Divisible by 5")
     if n % 10 == 0:
         print("Divisible by 10")
-    else:
-        print("Not divisible any of the numbers above.")
 
+# Exercise 2
+
+# Without running Python, determine:
+
+# 27 % 5 - 2
+# 38 % 7 - 3
+# 100 % 9 - 1
+# 45 % 10 - 5
+# 19 % 4 - 3
+
+# Then verify your answers with Python.
+
+# Exercise 3
+
+# Without converting to a string, find:
+
+# last digit
+# last two digits 
+
+n = int(input("Enter a number : "))
+last_digit = n % 10
+last_two_digit = n % 100
+print(last_digit)
+print(last_two_digit)
+
+# Exercise 4 — Last Digit of a Power
+
+# Find the last digit of:
+
+# 2^10
+# 3^7
+# 7^5
+# 9^20 
+
+base = int(input("Enter a base number : "))
+power = int(input("Enter a power number : "))
+reduced_exponent = power % 4
+if reduced_exponent == 0:
+    reduced_exponent = 4
+    
+last_digit = ((base % 10)** reduced_exponent) % 10
+
+print(last_digit)
+
+
+
+base = int(input("Enter a base number : "))
+power = int(input("Enter a power number : "))
+cycle = []
+current_last_digit = base % 10
+while current_last_digit not in cycle :
+    cycle.append(current_last_digit)
+    current_last_digit = (current_last_digit * base) % 10
+    
+print(f"The repeating cycle : {cycle}")
+
+cycle_length = len(cycle)
+
+index = (base - 1) % cycle_length
+
+final_last_digit = cycle[index]
+
+print(final_last_digit)
+
+# Exercise 5
+
+# Calculate the following both ways:
+
+# (27 + 38) % 7
+
+# First:
+
+# (27 + 38) % 7
+
+# Then:
+
+# ((27 % 7) + (38 % 7)) % 7  
+
+def modulo(a,b,m):
+    method_1 =  (a+b) % m 
+    method_2 = ((a % m)+(b % m)) % m 
+    return method_1, method_2
+    
+
+a = int(input("Enter a : "))
+b = int(input("Enter b : "))
+m = int(input("Enter modulo number : "))
+result_1, result_2 = modulo(a,b,m)
+print(result_1)
+print(result_2)
+
+# Exercise 6
+
+# Verify:
+
+# (123 × 456) % 7
+
+# using:
+
+# Method 1
+
+# Calculate the product first.
+
+# Method 2
+
+# Calculate:
+
+# ((123 % 7) * (456 % 7)) % 7 
+
+def modulo(a,b,m):
+    method_1 =  (a*b) % m 
+    method_2 = ((a % m)*(b % m)) % m 
+    return method_1, method_2
+    
+
+a = int(input("Enter a : "))
+b = int(input("Enter b : "))
+m = int(input("Enter modulo number : "))
+result_1, result_2 = modulo(a,b,m)
+print(result_1)
+print(result_2)
+
+# Exercise 7 — Modular Power
+
+# Write a function:
+
+# power_mod(base, exponent, modulus)
+
+# that calculates:
+
+# (base^exponent) % modulus
+
+# For now, start with the simple loop approach.
+
+def power_mod(base, exponent, mod):
+    result = 1
+    for _ in range(exponent):
+        result = (result * base) % mod
+        
+    return result
+    
+base = int(input("Enter a base number : "))
+exponent = int(input("Enter a exponent number : "))
+mod = int(input("Enter a modulus number : "))
+solution = power_mod(base, exponent, mod)
+print(solution)
+
+# Exponentiation by squaring 
+
+def power_mod(base, exponent, mod):
+    if exponent == 0:
+        return 1
+        
+    half_calc = power_mod(base, exponent//2, mod) 
+    
+    if exponent % 2 == 0:
+        return (half_calc * half_calc) % mod 
+    else:
+        return (base * half_calc * half_calc) % mod 
+        
+base = int(input("Enter a base number : "))
+exponent = int(input("Enter a exponent number : "))
+mod = int(input("Enter a modulus number : "))
+solution = power_mod(base, exponent, mod)
+print(solution)
+
+# Exercise 8 — Trailing Zeros in Factorial
+
+# Write a program that calculates the number of trailing zeros in:
+
+# n!
+
+# without calculating the factorial itself.
+
+# Test:
+
+# 5 → 1
+# 10 → 2
+# 25 → 6
+# 50 → 12
+# 100 → 24 
+
+def trailing_zeros(n):
+    if n < 5:
+        return 0
+        
+    zeros = 0
+    
+    while n >= 5:
+        n = n // 5
+        zeros += n 
+        
+    return zeros 
+    
+n = int(input("Enter a number : "))
+
+
+result = trailing_zeros(n)
+print(result)
