@@ -1422,3 +1422,372 @@ n = int(input("Enter a number : "))
 
 result = trailing_zeros(n)
 print(result)
+
+# Part - 6
+
+# Exercise 1
+
+# Check whether a number is a Perfect Number.
+
+# Test:
+
+# 6 → Perfect
+# 28 → Perfect
+# 12 → Not Perfect
+# 10 → Not Perfect
+
+n = int(input("Enter a number : "))
+total = 0
+for i in range(1,n):
+    if n % i == 0:
+        total += i 
+        
+if total == n:
+    print("Perfect")
+else:
+    print("Not Perfect")
+
+# Exercise 2
+
+# Check whether a number is a Strong Number.
+
+# Test:
+
+# 145 → Strong
+# 2 → Strong
+# 123 → Not Strong 
+
+n = int(input("Enter a number : "))
+og_num = n
+total = 0
+while n > 0:
+    digit = n % 10
+    fact = 1
+    for i in range(2,digit + 1):
+        fact *= i 
+    total += fact 
+    n = n//10
+
+if total == og_num:
+    print("Strong")
+else:
+    print("Not Strong")
+
+# Exercise 3
+
+# Check whether a number is Harshad.
+
+# Test:
+
+# 18 → Harshad
+# 21 → Harshad
+# 19 → Not Harshad
+# 23 → Not Harshad 
+
+n = int(input("Enter a number : "))
+og_num = n
+total = 0
+while n > 0:
+    digit = n % 10
+    total += digit
+    n = n // 10
+if og_num % total == 0:
+    print("Harshad")
+else:
+    print("Not Harshad") 
+
+# Exercise 4
+
+# Check whether a number is a perfect square.
+
+# Test:
+
+# 25 → Perfect Square
+# 36 → Perfect Square
+# 50 → Not Perfect Square
+# 1 → Perfect Square 
+
+n = int(input("Enter a number : "))
+square = n**0.5
+if square % 1 == 0:
+    print("Perfect Square")
+else:
+    print("Not Perfect Square")
+
+# Exercise 5
+
+# Check whether a number is a perfect cube.
+
+# Test:
+
+# 8 → Perfect Cube
+# 27 → Perfect Cube
+# 64 → Perfect Cube
+# 50 → Not Perfect Cube 
+
+n = int(input("Enter a number : "))
+cube = round(n ** (1/3))
+if cube ** 3 == n:
+    print("Perfect Cube")
+else:
+    print("Not Perfect Cube") 
+
+# Exercise 6
+
+# Check whether a number is Happy.
+
+# Test:
+
+# 19 → Happy
+# 1 → Happy
+# 2 → Not Happy
+# 7 → Happy
+
+n = int(input("Enter a number : "))
+og_n = n 
+seen = set()
+while n != 0 and n not in seen:
+    seen.add(n)
+    total = 0
+    while n > 0:
+        digit = n % 10
+        square = digit*digit
+        total += square
+        n = n//10
+    n = total
+if n == 1:
+    print("Happy")
+else:
+    print("Not Happy")
+
+# Exercise 7
+
+# Check whether a number is a Prime Palindrome.
+
+# Test:
+
+# 2 → Prime Palindrome
+# 7 → Prime Palindrome
+# 131 → Prime Palindrome
+# 121 → Not Prime Palindrome
+# 123 → Not Prime Palindrome 
+
+def is_prime(n):
+    if n <= 1:
+        return False
+    else:
+        for i in range(2,n):
+            if n % i == 0:
+                return False
+                break
+        else:
+            return True
+            
+def is_palindrome(n):
+    og_n = n
+    rev = 0
+    while n > 0:
+        digit = n % 10
+        rev = rev * 10 + digit
+        n = n // 10
+    return og_n == rev 
+n = int(input("Enter a number : "))
+
+if is_prime(n) and is_palindrome(n):
+    print("Prime Palindrome")
+else:
+    print("Not Prime Palindrome") 
+
+# Exercise 8
+
+# Check whether a number belongs to the Fibonacci sequence.
+
+# Test:
+
+# 0 → Fibonacci
+# 1 → Fibonacci
+# 8 → Fibonacci
+# 21 → Fibonacci
+# 34 → Fibonacci
+# 20 → Not Fibonacci 
+
+def fib(n):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fib(n-1) + fib(n-2)
+
+n = int(input("Enter a number : "))
+
+i = 0
+while fib(i) < n:
+    i += 1
+        
+if fib(i) == n:
+    print("Fibonacci")
+else:
+    print("Not Fibonacci") 
+
+# Exercise 9
+
+# Implement the Sieve of Eratosthenes.
+
+# Input:
+
+# 20
+
+# Output:
+
+# 2 3 5 7 11 13 17 19
+
+# Test:
+
+# 10 → 2 3 5 7
+# 20 → 2 3 5 7 11 13 17 19
+# 30 → 2 3 5 7 11 13 17 19 23 29 
+
+# Exercise 10
+
+# Print:
+
+# *
+# **
+# ***
+# ****
+# *****
+
+# Use nested loops.  
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(n):
+    for column in range(row+1):
+        print("*",end=" ")
+    print()
+
+# Exercise 11
+
+# Print:
+
+# *****
+# ****
+# ***
+# **
+# * 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(n):
+    for column in range(row):
+        print("*",end=" ")
+    print()
+
+# Exercise 12
+
+# Print a right-aligned triangle for n = 5 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(n):
+    for col in range(row,n):
+        print(" ",end=" ")
+    for col in range(row + 1):
+        print("*",end=" ")
+    print()
+
+# Exercise 13
+
+# Print a pyramid for n = 5 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(n):
+    for col in range(row,n):
+        print(" ",end=" ")
+    for col in range(row):
+        print("*",end=" ")
+    for col in range(row + 1):
+        print("*",end=" ")
+    print()
+
+# Exercise 14
+
+# Print:
+
+# 1
+# 12
+# 123
+# 1234
+# 12345 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(1,n+1):
+    for col in range(1,row + 1):
+        print(col,end=" ")
+    print()
+
+# Exercise 15
+
+# Print:
+
+# 1
+# 22
+# 333
+# 4444
+# 55555 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(1,n+1):
+    for col in range(1,row + 1):
+        print(row,end=" ")
+    print()
+
+# Exercise 16
+
+# Print Floyd's Triangle for 5 rows. 
+
+n = int(input("Enter no of rows to print pattern : "))
+number = 1
+for row in range(1,n+1):
+    for col in range(1,row + 1):
+        print(number,end=" ")
+        number += 1
+    print() 
+
+# Exercise 17
+
+# Print a hollow square for n = 5.
+
+# Expected:
+
+# *****
+# *   *
+# *   *
+# *   *
+# ***** 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(1,n+ 1):
+    for col in range(1,n + 1):
+        if row == 1 or row == n or col == 1 or col == n:
+            print("*",end=" ")
+        else:
+            print(" ",end=" ")
+    print() 
+
+# Exercise 18
+
+# Print:
+
+# A
+# AB
+# ABC
+# ABCD
+# ABCDE 
+
+n = int(input("Enter no of rows to print pattern : "))
+for row in range(n):
+    for col in range(row + 1):
+       print(chr(65+ col),end=" ")
+    print() 
+
+
+
